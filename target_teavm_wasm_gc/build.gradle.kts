@@ -59,11 +59,35 @@ dependencies {
 
 val wasmFolder = "javascript"
 val wasmOutputFileName = "classes.wasm"
+val dataArchive = file("../src/wasm-gc-teavm/resources/minecraft-1.19.4-vanilla-data.zip")
+val dataEpkOutput = file("$wasmFolder/data.epk")
+val dataEpkScript = rootProject.file("scripts/make-data-epk.py")
+val localEaglerResources = file("../src/teavm/resources/assets/eagler")
+val localVanillaAssets = file("../desktopRuntime/resources/assets")
+val localVanillaSkins = listOf(
+	file("../desktopRuntime/resources/assets/minecraft/textures/entity/player/wide/steve.png"),
+	file("../desktopRuntime/resources/assets/minecraft/textures/entity/player/slim/alex.png")
+)
+val prepareEaglerAssetsScript = rootProject.file("scripts/prepare-eagler-assets.py")
+val prepareLocalEaglerAssets = tasks.register<Exec>("prepareLocalEaglerAssets") {
+	inputs.dir(localEaglerResources)
+	inputs.files(localVanillaSkins)
+	inputs.file(prepareEaglerAssetsScript)
+	outputs.dir(file("../desktopRuntime/resources/assets/eagler"))
+	commandLine("python3", prepareEaglerAssetsScript.absolutePath, localEaglerResources.absolutePath,
+			localVanillaAssets.absolutePath)
+}
+val compileMainDataEpk = tasks.register<Exec>("compileMainDataEpk") {
+	inputs.file(dataArchive)
+	inputs.file(dataEpkScript)
+	outputs.file(dataEpkOutput)
+	commandLine("python3", dataEpkScript.absolutePath, dataArchive.absolutePath, dataEpkOutput.absolutePath)
+}
 
 teavm {
 	wasmGC {
 		targetFileName = "../$wasmOutputFileName"
-		optimization = OptimizationLevel.NONE
+		optimization = OptimizationLevel.AGGRESSIVE
 		outOfProcess = true
 		fastGlobalAnalysis = false
 		processMemory = 6144
@@ -77,6 +101,13 @@ teavm {
 		maxDirectBuffersSize = 512
 		disassembly = false
 	}
+}
+
+tasks.matching { it.name == "makeMainWasmClientBundle" }.configureEach {
+	dependsOn(compileMainDataEpk)
+}
+tasks.matching { it.name == "compileMainEpk" }.configureEach {
+	dependsOn(prepareLocalEaglerAssets)
 }
 
 

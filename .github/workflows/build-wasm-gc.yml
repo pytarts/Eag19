@@ -31,6 +31,28 @@ jobs:
       - name: Verify WASM output
         run: test -s target_teavm_wasm_gc/classes.wasm || test -s target_teavm_wasm_gc/javascript/classes.wasm
 
+      - name: Validate WASM module
+        run: |
+          node --input-type=module -e '
+            import { readFile } from "node:fs/promises";
+            const paths = [
+              "target_teavm_wasm_gc/classes.wasm",
+              "target_teavm_wasm_gc/javascript/classes.wasm"
+            ];
+            let wasm;
+            for (const path of paths) {
+              try {
+                wasm = await readFile(path);
+                break;
+              } catch (error) {
+                if (error.code !== "ENOENT") throw error;
+              }
+            }
+            if (!wasm) throw new Error("WASM output was not found");
+            await WebAssembly.compile(wasm);
+            console.log("WASM module compiled successfully");
+          '
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:

@@ -204,14 +204,11 @@ canvas { display: block; }
 		// dimension/world_preset/biome JSONs). Without it, CreateWorldScreen dies
 		// with "Missing key in ResourceKey[... world_preset]: minecraft:normal".
 		// Generated from src/wasm-gc-teavm/resources/minecraft-1.19.4-vanilla-data.zip
-		// by scripts/make-data-epk.mjs.
+		// by scripts/make-data-epk.py.
 		{ "name": "data.epk", "path": "", "data": loadEPKSync("data.epk") },
-		// eagler-only assets (skins, GLSL sources, icudt, audioctx probes, musics).
-		// The stock assets.epk (restored from the 1.14 mirror) ships nothing under
-		// assets/eagler/ - skin textures then fail to load and crash the profile
-		// screen preview. Extracted from the official 1.8.8 wasm offline EPK via
-		// scripts/make-folder-epk.mjs; mounted LAST so eagler entries win dups.
-		{ "name": "eagler.epk", "path": "", "data": loadEPKSync("eagler.epk") }
+		// Eagler GLSL sources are authored in src/teavm/resources and staged
+		// into assets.epk; local skin fallbacks are generated from the installed
+		// vanilla assets by scripts/prepare-eagler-assets.py.
 	];
 
 	window.eagDevOpts = {
