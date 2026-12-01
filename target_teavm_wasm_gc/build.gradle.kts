@@ -87,7 +87,7 @@ val compileMainDataEpk = tasks.register<Exec>("compileMainDataEpk") {
 teavm {
 	wasmGC {
 		targetFileName = "../$wasmOutputFileName"
-		optimization = OptimizationLevel.AGGRESSIVE
+		optimization = OptimizationLevel.BALANCED
 		outOfProcess = true
 		fastGlobalAnalysis = false
 		processMemory = 6144
