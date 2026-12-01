@@ -24,7 +24,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build WASM-GC
-        run: ./gradlew --no-daemon --max-workers=1 -Dorg.gradle.jvmargs="-Xmx512m -Xms128m -Dfile.encoding=UTF-8" :target_teavm_wasm_gc:generateWasmGC --no-build-cache --console=plain
+        run: ./gradlew --no-daemon --max-workers=1 -Dorg.gradle.jvmargs="-Xmx1536m -Xms512m -Dfile.encoding=UTF-8" :target_teavm_wasm_gc:generateWasmGC --no-build-cache --console=plain
         env:
           GRADLE_OPTS: "-Dorg.gradle.configureondemand=false"
 
