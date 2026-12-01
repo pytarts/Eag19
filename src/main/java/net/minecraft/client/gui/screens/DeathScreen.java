@@ -150,6 +150,9 @@ public class DeathScreen extends Screen {
       this.delayTicker++;
       if (this.delayTicker == 20) {
          this.setButtonsActive(true);
+         if (!this.hardcore && this.minecraft.options.novaAutoRespawn().get()) {
+            this.minecraft.player.respawn();
+         }
       }
    }
 

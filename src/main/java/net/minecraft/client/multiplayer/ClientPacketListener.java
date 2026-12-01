@@ -330,6 +330,7 @@ public class ClientPacketListener implements TickablePacketListener, ClientGameP
    private final GameProfile localGameProfile;
    private final Screen callbackScreen;
    private final Minecraft minecraft;
+   private int novaTotemPops;
    private ClientLevel level;
    private ClientLevel.ClientLevelData levelData;
    private final Map<UUID, PlayerInfo> playerInfoMap = Maps.newHashMap();
@@ -368,6 +369,10 @@ public class ClientPacketListener implements TickablePacketListener, ClientGameP
 
    public ClientSuggestionProvider getSuggestionsProvider() {
       return this.suggestionsProvider;
+   }
+
+   public int getNovaTotemPops() {
+      return this.novaTotemPops;
    }
 
    public void close() {
@@ -1037,6 +1042,10 @@ public class ClientPacketListener implements TickablePacketListener, ClientGameP
                this.minecraft.getSoundManager().play(new GuardianAttackSoundInstance((Guardian)var2));
                break;
             case 35:
+               if (var2 == this.minecraft.player) {
+                  this.novaTotemPops++;
+               }
+
                int var3 = 40;
                this.minecraft.particleEngine.createTrackingEmitter(var2, ParticleTypes.TOTEM_OF_UNDYING, 30);
                this.level.playLocalSound(var2.getX(), var2.getY(), var2.getZ(), SoundEvents.TOTEM_USE, var2.getSoundSource(), 1.0F, 1.0F, false);

@@ -298,6 +298,12 @@ public class ItemInHandRenderer {
    }
 
    public void renderHandsWithItems(float param0, PoseStack param1, MultiBufferSource.BufferSource param2, LocalPlayer param3, int param4) {
+      boolean compactViewmodel = this.minecraft.options.novaViewmodel().get();
+      if (compactViewmodel) {
+         param1.pushPose();
+         param1.scale(0.9F, 0.9F, 0.9F);
+      }
+
       float var6 = param3.getAttackAnim(param0);
       InteractionHand var7 = MoreObjects.firstNonNull(param3.swingingArm, InteractionHand.MAIN_HAND);
       float var8 = Mth.lerp(param0, param3.xRotO, param3.getXRot());
@@ -316,6 +322,10 @@ public class ItemInHandRenderer {
          float var12 = var7 == InteractionHand.OFF_HAND ? var6 : 0.0F;
          float var13 = 1.0F - Mth.lerp(param0, this.oOffHandHeight, this.offHandHeight);
          this.renderArmWithItem(param3, param0, var8, InteractionHand.OFF_HAND, var12, this.offHandItem, var13, param1, param2, param4);
+      }
+
+      if (compactViewmodel) {
+         param1.popPose();
       }
 
       param2.endBatch();

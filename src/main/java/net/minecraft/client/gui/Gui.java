@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.lax1dude.eaglercraft.v1_8.client.Eag19NovaHud;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -331,6 +332,7 @@ public class Gui extends GuiComponent {
          }
 
          this.renderSavingIndicator(param0);
+         Eag19NovaHud.render(this.minecraft, param0, this.screenWidth, this.screenHeight);
       }
    }
 

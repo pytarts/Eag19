@@ -3,7 +3,7 @@ name: Build WASM-GC (TeaVM)
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ ci/nova-wasm-build ]
 
 jobs:
   build:
@@ -24,19 +24,19 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build WASM-GC
-        run: ./gradlew :target_teavm_wasm_gc:buildWasmGC --no-build-cache
+        run: ./gradlew --no-daemon --max-workers=1 -Dorg.gradle.jvmargs="-Xmx512m -Xms128m -Dfile.encoding=UTF-8" :target_teavm_wasm_gc:generateWasmGC --no-build-cache --console=plain
         env:
-          GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.configureondemand=false -Dorg.gradle.jvmargs=-Xmx6g"
+          GRADLE_OPTS: "-Dorg.gradle.configureondemand=false"
 
-      - name: List output files
-        run: ls -la target_teavm_wasm_gc/javascript/ target_teavm_wasm_gc/javascript_dist/ target_teavm_wasm_gc/classes.wasm 2>&1 | head -60
+      - name: Verify WASM output
+        run: test -s target_teavm_wasm_gc/classes.wasm || test -s target_teavm_wasm_gc/javascript/classes.wasm
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: eaglercraft-wasm-gc
+          name: nova-wasm-test
           path: |
             target_teavm_wasm_gc/classes.wasm
-            target_teavm_wasm_gc/javascript/
-            target_teavm_wasm_gc/javascript_dist/
+            target_teavm_wasm_gc/javascript/classes.wasm
+            target_teavm_wasm_gc/javascript/classes.wasm-runtime.js
           if-no-files-found: error

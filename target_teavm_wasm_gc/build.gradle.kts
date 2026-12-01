@@ -51,7 +51,6 @@ dependencies {
 	implementation(libs.jorbis)
 	implementation(libs.bundles.common)
 	implementation(libs.bundles.mc1194)
-	implementation(libs.bundles.via)
 	implementation("com.google.errorprone:error_prone_annotations:2.7.1")
 	implementation("org.checkerframework:checker-qual:3.12.0")
 	implementation("com.google.j2objc:j2objc-annotations:1.3")
@@ -64,14 +63,14 @@ val wasmOutputFileName = "classes.wasm"
 teavm {
 	wasmGC {
 		targetFileName = "../$wasmOutputFileName"
-		optimization = OptimizationLevel.AGGRESSIVE
+		optimization = OptimizationLevel.NONE
 		outOfProcess = true
 		fastGlobalAnalysis = false
 		processMemory = 6144
 		mainClass = "net.lax1dude.eaglercraft.v1_8.internal.wasm_gc_teavm.MainClass"
 		outputDir = file(wasmFolder)
 		properties = mapOf("java.util.TimeZone.autodetect" to "true")
-		obfuscated = true
+		obfuscated = false
 		sourceMap = false
 		debugInformation = false
 		minDirectBuffersSize = 32

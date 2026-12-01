@@ -707,9 +707,268 @@ public class Options {
    // Set back to true to restore the stock first-run flow.
    public boolean onboardAccessibility = false;
    public boolean syncWrites;
+   private final OptionInstance<Boolean> novaKeystrokes = OptionInstance.createBoolean("eag19Nova.keystrokes", true);
+   private final OptionInstance<Boolean> novaFps = OptionInstance.createBoolean("eag19Nova.fps", true);
+   private final OptionInstance<Boolean> novaCoordinates = OptionInstance.createBoolean("eag19Nova.coordinates", false);
+   private final OptionInstance<Boolean> novaWorldTime = OptionInstance.createBoolean("eag19Nova.worldTime", false);
+   private final OptionInstance<Boolean> novaDirection = OptionInstance.createBoolean("eag19Nova.direction", false);
+   private final OptionInstance<Boolean> novaSpeed = OptionInstance.createBoolean("eag19Nova.speed", false);
+   private final OptionInstance<Boolean> novaArmorDurability = OptionInstance.createBoolean("eag19Nova.armorDurability", false);
+   private final OptionInstance<Boolean> novaDayCounter = OptionInstance.createBoolean("eag19Nova.dayCounter", false);
+   private final OptionInstance<Boolean> novaViewmodel = OptionInstance.createBoolean("eag19Nova.viewmodel", false);
+   private final OptionInstance<Boolean> novaAutoRespawn = OptionInstance.createBoolean("eag19Nova.autoRespawn", false);
+   private final OptionInstance<Boolean> novaTotemCounter = OptionInstance.createBoolean("eag19Nova.totemCounter", false);
+   private final OptionInstance<Boolean> novaContainerPeek = OptionInstance.createBoolean("eag19Nova.containerPeek", false);
+   private final OptionInstance<Boolean> novaBundlePeek = OptionInstance.createBoolean("eag19Nova.bundlePeek", false);
+   private final OptionInstance<Boolean> novaShulkerPeek = OptionInstance.createBoolean("eag19Nova.shulkerPeek", false);
+   private final OptionInstance<Boolean> novaChatTimestamps = OptionInstance.createBoolean("eag19Nova.chatTimestamps", false);
+   private final OptionInstance<Boolean> novaLowFire = OptionInstance.createBoolean("eag19Nova.lowFire", false);
+   private final OptionInstance<Boolean> novaDurabilityTooltip = OptionInstance.createBoolean("eag19Nova.durabilityTooltip", false);
+   private final OptionInstance<Boolean> novaHealthHud = OptionInstance.createBoolean("eag19Nova.healthHud", false);
+   private final OptionInstance<Boolean> novaFoodHud = OptionInstance.createBoolean("eag19Nova.foodHud", false);
+   private final OptionInstance<Boolean> novaExperienceHud = OptionInstance.createBoolean("eag19Nova.experienceHud", false);
+   private final OptionInstance<Boolean> novaHeldItemHud = OptionInstance.createBoolean("eag19Nova.heldItemHud", false);
+   private final OptionInstance<Boolean> novaHeldDurabilityHud = OptionInstance.createBoolean("eag19Nova.heldDurabilityHud", false);
+   private final OptionInstance<Boolean> novaEffectsHud = OptionInstance.createBoolean("eag19Nova.effectsHud", false);
+   private final OptionInstance<Boolean> novaPingHud = OptionInstance.createBoolean("eag19Nova.pingHud", false);
+   private final OptionInstance<Boolean> novaFpsOptimizer = OptionInstance.createBoolean("eag19Nova.fpsOptimizer", false);
+   private final OptionInstance<Boolean> novaFpsOptimizeGraphics = OptionInstance.createBoolean("eag19Nova.fpsOptimizeGraphics", true);
+   private final OptionInstance<Boolean> novaFpsOptimizeRenderDistance = OptionInstance.createBoolean("eag19Nova.fpsOptimizeRenderDistance", true);
+   private final OptionInstance<Boolean> novaFpsOptimizeSimulationDistance = OptionInstance.createBoolean("eag19Nova.fpsOptimizeSimulationDistance", true);
+   private final OptionInstance<Boolean> novaFpsOptimizeClouds = OptionInstance.createBoolean("eag19Nova.fpsOptimizeClouds", true);
+   private final OptionInstance<Boolean> novaFpsOptimizeParticles = OptionInstance.createBoolean("eag19Nova.fpsOptimizeParticles", true);
+   private final OptionInstance<Boolean> novaFpsOptimizeShadows = OptionInstance.createBoolean("eag19Nova.fpsOptimizeShadows", true);
+   private final OptionInstance<Boolean> novaFpsOptimizeAmbientOcclusion = OptionInstance.createBoolean("eag19Nova.fpsOptimizeAmbientOcclusion", true);
+   private final OptionInstance<Boolean> novaFpsSnapshotPresent = OptionInstance.createBoolean("eag19Nova.fpsSnapshotPresent", false);
+   private final OptionInstance<Boolean> novaFpsSnapshotGraphics = OptionInstance.createBoolean("eag19Nova.fpsSnapshotGraphics", false);
+   private final OptionInstance<Boolean> novaFpsSnapshotRenderDistance = OptionInstance.createBoolean("eag19Nova.fpsSnapshotRenderDistance", false);
+   private final OptionInstance<Boolean> novaFpsSnapshotSimulationDistance = OptionInstance.createBoolean("eag19Nova.fpsSnapshotSimulationDistance", false);
+   private final OptionInstance<Boolean> novaFpsSnapshotClouds = OptionInstance.createBoolean("eag19Nova.fpsSnapshotClouds", false);
+   private final OptionInstance<Boolean> novaFpsSnapshotParticles = OptionInstance.createBoolean("eag19Nova.fpsSnapshotParticles", false);
+   private final OptionInstance<Boolean> novaFpsSnapshotShadows = OptionInstance.createBoolean("eag19Nova.fpsSnapshotShadows", false);
+   private final OptionInstance<Boolean> novaFpsSnapshotAmbientOcclusion = OptionInstance.createBoolean("eag19Nova.fpsSnapshotAmbientOcclusion", false);
+   private final OptionInstance<Integer> novaFpsSavedGraphics = novaIntegerOption("eag19Nova.fpsSavedGraphics", 0, 2, 0);
+   private final OptionInstance<Integer> novaFpsSavedRenderDistance = novaIntegerOption("eag19Nova.fpsSavedRenderDistance", 2, 32, 8);
+   private final OptionInstance<Integer> novaFpsSavedSimulationDistance = novaIntegerOption("eag19Nova.fpsSavedSimulationDistance", 5, 32, 12);
+   private final OptionInstance<Integer> novaFpsSavedClouds = novaIntegerOption("eag19Nova.fpsSavedClouds", 0, 2, 0);
+   private final OptionInstance<Integer> novaFpsSavedParticles = novaIntegerOption("eag19Nova.fpsSavedParticles", 0, 2, 0);
+   private final OptionInstance<Boolean> novaFpsSavedShadows = OptionInstance.createBoolean("eag19Nova.fpsSavedShadows", false);
+   private final OptionInstance<Boolean> novaFpsSavedAmbientOcclusion = OptionInstance.createBoolean("eag19Nova.fpsSavedAmbientOcclusion", false);
+
+   private static OptionInstance<Integer> novaIntegerOption(String key, int minimum, int maximum, int initialValue) {
+      return new OptionInstance<>(
+         key,
+         OptionInstance.noTooltip(),
+         (label, value) -> label,
+         new OptionInstance.IntRange(minimum, maximum),
+         initialValue,
+         value -> {}
+      );
+   }
 
    public OptionInstance<Boolean> darkMojangStudiosBackground() {
       return this.darkMojangStudiosBackground;
+   }
+
+   public OptionInstance<Boolean> novaKeystrokes() {
+      return this.novaKeystrokes;
+   }
+
+   public OptionInstance<Boolean> novaFps() {
+      return this.novaFps;
+   }
+
+   public OptionInstance<Boolean> novaCoordinates() {
+      return this.novaCoordinates;
+   }
+
+   public OptionInstance<Boolean> novaWorldTime() {
+      return this.novaWorldTime;
+   }
+
+   public OptionInstance<Boolean> novaDirection() {
+      return this.novaDirection;
+   }
+
+   public OptionInstance<Boolean> novaSpeed() {
+      return this.novaSpeed;
+   }
+
+   public OptionInstance<Boolean> novaArmorDurability() {
+      return this.novaArmorDurability;
+   }
+
+   public OptionInstance<Boolean> novaDayCounter() {
+      return this.novaDayCounter;
+   }
+
+   public OptionInstance<Boolean> novaViewmodel() {
+      return this.novaViewmodel;
+   }
+
+   public OptionInstance<Boolean> novaAutoRespawn() {
+      return this.novaAutoRespawn;
+   }
+
+   public OptionInstance<Boolean> novaTotemCounter() {
+      return this.novaTotemCounter;
+   }
+
+   public OptionInstance<Boolean> novaContainerPeek() {
+      return this.novaContainerPeek;
+   }
+
+   public OptionInstance<Boolean> novaBundlePeek() {
+      return this.novaBundlePeek;
+   }
+
+   public OptionInstance<Boolean> novaShulkerPeek() {
+      return this.novaShulkerPeek;
+   }
+
+   public OptionInstance<Boolean> novaChatTimestamps() {
+      return this.novaChatTimestamps;
+   }
+
+   public OptionInstance<Boolean> novaLowFire() {
+      return this.novaLowFire;
+   }
+
+   public OptionInstance<Boolean> novaDurabilityTooltip() {
+      return this.novaDurabilityTooltip;
+   }
+
+   public OptionInstance<Boolean> novaHealthHud() {
+      return this.novaHealthHud;
+   }
+
+   public OptionInstance<Boolean> novaFoodHud() {
+      return this.novaFoodHud;
+   }
+
+   public OptionInstance<Boolean> novaExperienceHud() {
+      return this.novaExperienceHud;
+   }
+
+   public OptionInstance<Boolean> novaHeldItemHud() {
+      return this.novaHeldItemHud;
+   }
+
+   public OptionInstance<Boolean> novaHeldDurabilityHud() {
+      return this.novaHeldDurabilityHud;
+   }
+
+   public OptionInstance<Boolean> novaEffectsHud() {
+      return this.novaEffectsHud;
+   }
+
+   public OptionInstance<Boolean> novaPingHud() {
+      return this.novaPingHud;
+   }
+
+   public OptionInstance<Boolean> novaFpsOptimizer() {
+      return this.novaFpsOptimizer;
+   }
+
+   public OptionInstance<Boolean> novaFpsOptimizeGraphics() {
+      return this.novaFpsOptimizeGraphics;
+   }
+
+   public OptionInstance<Boolean> novaFpsOptimizeRenderDistance() {
+      return this.novaFpsOptimizeRenderDistance;
+   }
+
+   public OptionInstance<Boolean> novaFpsOptimizeSimulationDistance() {
+      return this.novaFpsOptimizeSimulationDistance;
+   }
+
+   public OptionInstance<Boolean> novaFpsOptimizeClouds() {
+      return this.novaFpsOptimizeClouds;
+   }
+
+   public OptionInstance<Boolean> novaFpsOptimizeParticles() {
+      return this.novaFpsOptimizeParticles;
+   }
+
+   public OptionInstance<Boolean> novaFpsOptimizeShadows() {
+      return this.novaFpsOptimizeShadows;
+   }
+
+   public OptionInstance<Boolean> novaFpsOptimizeAmbientOcclusion() {
+      return this.novaFpsOptimizeAmbientOcclusion;
+   }
+
+   public void setNovaFpsOptimizerEnabled(boolean enabled) {
+      if (this.novaFpsOptimizer.get() == enabled) {
+         return;
+      }
+
+      if (enabled) {
+         this.novaFpsSnapshotGraphics.set(this.novaFpsOptimizeGraphics.get());
+         this.novaFpsSnapshotRenderDistance.set(this.novaFpsOptimizeRenderDistance.get());
+         this.novaFpsSnapshotSimulationDistance.set(this.novaFpsOptimizeSimulationDistance.get());
+         this.novaFpsSnapshotClouds.set(this.novaFpsOptimizeClouds.get());
+         this.novaFpsSnapshotParticles.set(this.novaFpsOptimizeParticles.get());
+         this.novaFpsSnapshotShadows.set(this.novaFpsOptimizeShadows.get());
+         this.novaFpsSnapshotAmbientOcclusion.set(this.novaFpsOptimizeAmbientOcclusion.get());
+         this.novaFpsSavedGraphics.set(this.graphicsMode.get().getId());
+         this.novaFpsSavedRenderDistance.set(this.renderDistance.get());
+         this.novaFpsSavedSimulationDistance.set(this.simulationDistance.get());
+         this.novaFpsSavedClouds.set(this.cloudStatus.get().getId());
+         this.novaFpsSavedParticles.set(this.particles.get().getId());
+         this.novaFpsSavedShadows.set(this.entityShadows.get());
+         this.novaFpsSavedAmbientOcclusion.set(this.ambientOcclusion.get());
+         this.novaFpsSnapshotPresent.set(true);
+
+         if (this.novaFpsSnapshotGraphics.get()) {
+            this.graphicsMode.set(GraphicsStatus.FAST);
+         }
+         if (this.novaFpsSnapshotRenderDistance.get()) {
+            this.renderDistance.set(Math.min(this.renderDistance.get(), 8));
+         }
+         if (this.novaFpsSnapshotSimulationDistance.get()) {
+            this.simulationDistance.set(Math.min(this.simulationDistance.get(), 8));
+         }
+         if (this.novaFpsSnapshotClouds.get()) {
+            this.cloudStatus.set(CloudStatus.OFF);
+         }
+         if (this.novaFpsSnapshotParticles.get()) {
+            this.particles.set(ParticleStatus.MINIMAL);
+         }
+         if (this.novaFpsSnapshotShadows.get()) {
+            this.entityShadows.set(false);
+         }
+         if (this.novaFpsSnapshotAmbientOcclusion.get()) {
+            this.ambientOcclusion.set(false);
+         }
+      } else {
+         if (this.novaFpsSnapshotPresent.get()) {
+            if (this.novaFpsSnapshotGraphics.get()) {
+               this.graphicsMode.set(GraphicsStatus.byId(this.novaFpsSavedGraphics.get()));
+            }
+            if (this.novaFpsSnapshotRenderDistance.get()) {
+               this.renderDistance.set(this.novaFpsSavedRenderDistance.get());
+            }
+            if (this.novaFpsSnapshotSimulationDistance.get()) {
+               this.simulationDistance.set(this.novaFpsSavedSimulationDistance.get());
+            }
+            if (this.novaFpsSnapshotClouds.get()) {
+               this.cloudStatus.set(CloudStatus.values()[this.novaFpsSavedClouds.get()]);
+            }
+            if (this.novaFpsSnapshotParticles.get()) {
+               this.particles.set(ParticleStatus.byId(this.novaFpsSavedParticles.get()));
+            }
+            if (this.novaFpsSnapshotShadows.get()) {
+               this.entityShadows.set(this.novaFpsSavedShadows.get());
+            }
+            if (this.novaFpsSnapshotAmbientOcclusion.get()) {
+               this.ambientOcclusion.set(this.novaFpsSavedAmbientOcclusion.get());
+            }
+         }
+         this.novaFpsSnapshotPresent.set(false);
+      }
+
+      this.novaFpsOptimizer.set(enabled);
    }
 
    public OptionInstance<Boolean> hideLightningFlash() {
@@ -1097,6 +1356,53 @@ public class Options {
       param0.process("toggleSprint", this.toggleSprint);
       param0.process("darkMojangStudiosBackground", this.darkMojangStudiosBackground);
       param0.process("hideLightningFlashes", this.hideLightningFlash);
+      param0.process("eag19Nova.keystrokes", this.novaKeystrokes);
+      param0.process("eag19Nova.fps", this.novaFps);
+      param0.process("eag19Nova.coordinates", this.novaCoordinates);
+      param0.process("eag19Nova.worldTime", this.novaWorldTime);
+      param0.process("eag19Nova.direction", this.novaDirection);
+      param0.process("eag19Nova.speed", this.novaSpeed);
+      param0.process("eag19Nova.armorDurability", this.novaArmorDurability);
+      param0.process("eag19Nova.dayCounter", this.novaDayCounter);
+      param0.process("eag19Nova.viewmodel", this.novaViewmodel);
+      param0.process("eag19Nova.autoRespawn", this.novaAutoRespawn);
+      param0.process("eag19Nova.totemCounter", this.novaTotemCounter);
+      param0.process("eag19Nova.containerPeek", this.novaContainerPeek);
+      param0.process("eag19Nova.bundlePeek", this.novaBundlePeek);
+      param0.process("eag19Nova.shulkerPeek", this.novaShulkerPeek);
+      param0.process("eag19Nova.chatTimestamps", this.novaChatTimestamps);
+      param0.process("eag19Nova.lowFire", this.novaLowFire);
+      param0.process("eag19Nova.durabilityTooltip", this.novaDurabilityTooltip);
+      param0.process("eag19Nova.healthHud", this.novaHealthHud);
+      param0.process("eag19Nova.foodHud", this.novaFoodHud);
+      param0.process("eag19Nova.experienceHud", this.novaExperienceHud);
+      param0.process("eag19Nova.heldItemHud", this.novaHeldItemHud);
+      param0.process("eag19Nova.heldDurabilityHud", this.novaHeldDurabilityHud);
+      param0.process("eag19Nova.effectsHud", this.novaEffectsHud);
+      param0.process("eag19Nova.pingHud", this.novaPingHud);
+      param0.process("eag19Nova.fpsOptimizer", this.novaFpsOptimizer);
+      param0.process("eag19Nova.fpsOptimizeGraphics", this.novaFpsOptimizeGraphics);
+      param0.process("eag19Nova.fpsOptimizeRenderDistance", this.novaFpsOptimizeRenderDistance);
+      param0.process("eag19Nova.fpsOptimizeSimulationDistance", this.novaFpsOptimizeSimulationDistance);
+      param0.process("eag19Nova.fpsOptimizeClouds", this.novaFpsOptimizeClouds);
+      param0.process("eag19Nova.fpsOptimizeParticles", this.novaFpsOptimizeParticles);
+      param0.process("eag19Nova.fpsOptimizeShadows", this.novaFpsOptimizeShadows);
+      param0.process("eag19Nova.fpsOptimizeAmbientOcclusion", this.novaFpsOptimizeAmbientOcclusion);
+      param0.process("eag19Nova.fpsSnapshotPresent", this.novaFpsSnapshotPresent);
+      param0.process("eag19Nova.fpsSnapshotGraphics", this.novaFpsSnapshotGraphics);
+      param0.process("eag19Nova.fpsSnapshotRenderDistance", this.novaFpsSnapshotRenderDistance);
+      param0.process("eag19Nova.fpsSnapshotSimulationDistance", this.novaFpsSnapshotSimulationDistance);
+      param0.process("eag19Nova.fpsSnapshotClouds", this.novaFpsSnapshotClouds);
+      param0.process("eag19Nova.fpsSnapshotParticles", this.novaFpsSnapshotParticles);
+      param0.process("eag19Nova.fpsSnapshotShadows", this.novaFpsSnapshotShadows);
+      param0.process("eag19Nova.fpsSnapshotAmbientOcclusion", this.novaFpsSnapshotAmbientOcclusion);
+      param0.process("eag19Nova.fpsSavedGraphics", this.novaFpsSavedGraphics);
+      param0.process("eag19Nova.fpsSavedRenderDistance", this.novaFpsSavedRenderDistance);
+      param0.process("eag19Nova.fpsSavedSimulationDistance", this.novaFpsSavedSimulationDistance);
+      param0.process("eag19Nova.fpsSavedClouds", this.novaFpsSavedClouds);
+      param0.process("eag19Nova.fpsSavedParticles", this.novaFpsSavedParticles);
+      param0.process("eag19Nova.fpsSavedShadows", this.novaFpsSavedShadows);
+      param0.process("eag19Nova.fpsSavedAmbientOcclusion", this.novaFpsSavedAmbientOcclusion);
       param0.process("mouseSensitivity", this.sensitivity);
       param0.process("fov", this.fov);
       param0.process("screenEffectScale", this.screenEffectScale);

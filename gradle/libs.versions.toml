@@ -51,12 +51,6 @@ common = [
 	"lang3"
 ]
 
-via = [
-	"viaversion",
-	"viabackwards",
-	"snakeyaml"
-]
-
 mc1194 = [
 	"mc-authlib",
 	"mc-brigadier",

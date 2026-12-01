@@ -187,8 +187,13 @@ public class TitleScreen extends Screen {
       multiplayerButton.active = this.minecraft.allowsMultiplayer();
       this.addRenderableWidget(multiplayerButton);
       this.addRenderableWidget(
+         Button.builder(Component.literal("Eag19 Nova"), l_param0 -> this.minecraft.setScreen(new Eag19NovaClickGuiScreen(this)))
+            .bounds(this.width / 2 - 100, param0 + param1 * 2, 98, 20)
+            .build()
+      );
+      this.addRenderableWidget(
          Button.builder(Component.literal("Credits"), l_param0 -> this.minecraft.setScreen(new CreditsScreen(this)))
-            .bounds(this.width / 2 - 100, param0 + param1 * 2, 200, 20)
+            .bounds(this.width / 2 + 2, param0 + param1 * 2, 98, 20)
             .build()
       );
    }
@@ -257,6 +262,11 @@ public class TitleScreen extends Screen {
             .build()
       );
       this.resetDemoButton.active = var3;
+      this.addRenderableWidget(
+         Button.builder(Component.literal("Eag19 Nova"), l_param0 -> this.minecraft.setScreen(new Eag19NovaClickGuiScreen(this)))
+            .bounds(this.width / 2 - 100, param0 + param1 * 2, 200, 20)
+            .build()
+      );
    }
 
    private boolean checkDemoWorldPresence() {

@@ -31,6 +31,7 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
 import net.minecraft.SharedConstants;
 import net.minecraft.Util;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.Font;
@@ -59,9 +60,14 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import org.joml.Matrix4f;
 import org.joml.Vector2ic;
@@ -242,9 +248,59 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
    }
 
    public List<Component> getTooltipFromItem(ItemStack param0) {
-      return param0.getTooltipLines(
+      List<Component> tooltip = Lists.newArrayList(param0.getTooltipLines(
          this.minecraft.player, this.minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL
-      );
+      ));
+      if (this.minecraft.options.novaDurabilityTooltip().get() && param0.isDamageableItem()) {
+         int remaining = param0.getMaxDamage() - param0.getDamageValue();
+         int percent = remaining * 100 / param0.getMaxDamage();
+         tooltip.add(Component.literal("Durability: " + percent + "%").withStyle(ChatFormatting.GRAY));
+      }
+
+      if (this.minecraft.options.novaContainerPeek().get()
+         || this.minecraft.options.novaBundlePeek().get() && param0.is(Items.BUNDLE)
+         || this.minecraft.options.novaShulkerPeek().get()
+            && param0.getItem() instanceof BlockItem blockItem
+            && blockItem.getBlock().defaultBlockState().is(BlockTags.SHULKER_BOXES)) {
+         ListTag contents = null;
+         if ((this.minecraft.options.novaContainerPeek().get() || this.minecraft.options.novaBundlePeek().get())
+            && param0.is(Items.BUNDLE)) {
+            CompoundTag tag = param0.getTag();
+            if (tag != null) {
+               contents = tag.getList("Items", 10);
+            }
+         } else if ((this.minecraft.options.novaContainerPeek().get() || this.minecraft.options.novaShulkerPeek().get())
+            && param0.getItem() instanceof BlockItem blockItem
+            && blockItem.getBlock().defaultBlockState().is(BlockTags.SHULKER_BOXES)) {
+            CompoundTag tag = BlockItem.getBlockEntityData(param0);
+            if (tag != null) {
+               contents = tag.getList("Items", 10);
+            }
+         }
+
+         if (contents != null) {
+            tooltip.add(Component.literal("Contents:").withStyle(ChatFormatting.GRAY));
+            int visibleItems = Math.min(contents.size(), 6);
+            for (int i = 0; i < visibleItems; i++) {
+               ItemStack item = ItemStack.of(contents.getCompound(i));
+               if (!item.isEmpty()) {
+                  tooltip.add(
+                     Component.literal("  " + item.getCount() + "x ")
+                        .append(item.getHoverName())
+                        .withStyle(ChatFormatting.GRAY)
+                  );
+               }
+            }
+
+            if (contents.isEmpty()) {
+               tooltip.add(Component.literal("  Empty").withStyle(ChatFormatting.DARK_GRAY));
+            } else if (contents.size() > visibleItems) {
+               tooltip.add(Component.literal("  +" + (contents.size() - visibleItems) + " more").withStyle(ChatFormatting.DARK_GRAY));
+            }
+         }
+      }
+
+      return tooltip;
    }
 
    public void renderTooltip(PoseStack param0, Component param1, int param2, int param3) {

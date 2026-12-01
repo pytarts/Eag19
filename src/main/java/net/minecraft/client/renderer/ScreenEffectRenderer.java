@@ -113,6 +113,13 @@ public class ScreenEffectRenderer {
    }
 
    private static void renderFire(Minecraft param0, PoseStack param1) {
+      boolean lowFire = param0.options.novaLowFire().get();
+      if (lowFire) {
+         param1.pushPose();
+         param1.translate(0.0F, -0.5F, 0.0F);
+         param1.scale(1.0F, 0.55F, 1.0F);
+      }
+
       BufferBuilder var2 = Tesselator.getInstance().getBuilder();
       RenderSystem.setShader(GameRenderer::getPositionColorTexShader);
       RenderSystem.depthFunc(519);
@@ -155,5 +162,8 @@ public class ScreenEffectRenderer {
       RenderSystem.disableBlend();
       RenderSystem.depthMask(true);
       RenderSystem.depthFunc(515);
+      if (lowFire) {
+         param1.popPose();
+      }
    }
 }

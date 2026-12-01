@@ -175,6 +175,13 @@ public class ChatComponent extends GuiComponent {
    }
 
    public void addMessage(Component param0, @Nullable MessageSignature param1, @Nullable GuiMessageTag param2) {
+      if (this.minecraft.options.novaChatTimestamps().get()) {
+         java.time.LocalTime time = java.time.LocalTime.now();
+         String hour = time.getHour() < 10 ? "0" + time.getHour() : Integer.toString(time.getHour());
+         String minute = time.getMinute() < 10 ? "0" + time.getMinute() : Integer.toString(time.getMinute());
+         param0 = Component.literal("[" + hour + ":" + minute + "] ").withStyle(ChatFormatting.GRAY).append(param0);
+      }
+
       this.logChatMessage(param0, param2);
       this.addMessage(param0, param1, this.minecraft.gui.getGuiTicks(), param2, false);
    }

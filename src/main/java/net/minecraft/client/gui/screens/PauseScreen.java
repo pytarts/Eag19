@@ -74,6 +74,7 @@ public class PauseScreen extends Screen {
          .getDataVersion()
          .isSideSeries();
       var2.addChild(this.openScreenButton(OPTIONS, () -> new OptionsScreen(this, this.minecraft.options)));
+      var2.addChild(this.openScreenButton(Component.literal("Eag19 Nova"), () -> new Eag19NovaClickGuiScreen(this)));
       if (this.minecraft.hasSingleplayerServer() && !this.minecraft.getSingleplayerServer().isPublished()) {
          var2.addChild(this.openScreenButton(SHARE_TO_LAN, () -> new ShareToLanScreen(this)));
       } else {
